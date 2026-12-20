@@ -49,3 +49,4 @@ Folder `p13` di repository `pt-NPM` berisi `sinilai_v10.cpp`. Lihat Modul Pertem
 
 ## Deklarasi AI
 
+tidak pake AI.
