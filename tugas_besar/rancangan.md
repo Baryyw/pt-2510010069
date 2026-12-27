@@ -58,9 +58,9 @@ main
 | `sewaKendaraan` | Menyewakan kendaraan dan menghitung biaya. | `Kendaraan armada[], int n` | `void` | 2 |
 | `kembalikanKendaraan` | Menerima pengembalian dan menghitung denda. | `Kendaraan armada[], int n` | `void` | 2 |
 | `rekapPendapatan` | Menampilkan pendapatan per unit dan total. | `const Kendaraan armada[], int n` | `void` | 2 |
-| `cariJenis` | Mencari kendaraan berdasarkan jenis. | `const Kendaraan armada[], int n` | `void` | 3 |
-| `muatArmada` | Memuat data dari berkas teks. | `Kendaraan armada[], string nama_berkas` | `int` | 3 |
-| `simpanArmada` | Menyimpan data ke berkas teks. | `const Kendaraan armada[], int n, string nama_berkas` | `bool` | 3 |
+| `cariJenis` | Mencari kendaraan berdasarkan jenis. | `const Kendaraan armada[], int n` | `void` | 3 (Pertemuan 16) |
+| `muatArmada` | Memuat data dari berkas teks. | `Kendaraan armada[], string nama_berkas` | `int` | 3 (Pertemuan 16) |
+| `simpanArmada` | Menyimpan data ke berkas teks. | `const Kendaraan armada[], int n, string nama_berkas` | `bool` | 3 (Pertemuan 16) |
 
 ## 5. Rencana tahap
 

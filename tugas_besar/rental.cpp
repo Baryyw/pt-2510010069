@@ -1,5 +1,6 @@
 // rental.cpp: sewa dan pengembalian kendaraan.
 #include <cstdlib>
+#include <fstream>
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -172,25 +173,53 @@ void rekapPendapatan(const Kendaraan armada[], int n) {
     cout << "Total Rp" << total << ", sedang disewa " << disewa << " dari " << n << "\n";
 }
 
-// Tahap 3: masih stub.
+// Fitur tambahan dan berkas (Pertemuan 16)
 void cariJenis(const Kendaraan armada[], int n) {
-    (void)armada;
-    (void)n;
-    cout << "[belum dirinci] cariJenis\n";
+    string kata = bacaTeks("Jenis yang dicari");
+    int ketemu = 0;
+    for (int i = 0; i < n; i++) {
+        if (armada[i].jenis.find(kata) != string::npos) {
+            cout << armada[i].plat << " - " << armada[i].jenis
+                 << (armada[i].hariSewa == 0 ? " (tersedia)" : " (disewa)") << "\n";
+            ketemu++;
+        }
+    }
+    cout << "Ditemukan " << ketemu << " kendaraan.\n";
 }
 
-// Tahap 3: masih stub.
+// Format baris: plat|jenis|tarif|hariSewa|pendapatan
 int muatArmada(Kendaraan armada[], string nama_berkas) {
-    (void)armada;
-    (void)nama_berkas;
-    return 0;
+    ifstream masuk(nama_berkas);
+    if (!masuk.is_open()) {
+        return 0;
+    }
+    int n = 0;
+    string baris;
+    while (n < MAKS && getline(masuk, baris)) {
+        istringstream pecah(baris);
+        Kendaraan k;
+        char g1 = ' ';
+        char g2 = ' ';
+        if (getline(pecah, k.plat, '|') && getline(pecah, k.jenis, '|')
+            && pecah >> k.tarif >> g1 >> k.hariSewa >> g2 >> k.pendapatan
+            && g1 == '|' && g2 == '|' && k.tarif > 0 && k.hariSewa >= 0) {
+            armada[n] = k;
+            n++;
+        } else {
+            cout << "Baris rusak dilewati: " << baris << "\n";
+        }
+    }
+    return n;
 }
 
-// Tahap 3: masih stub.
 bool simpanArmada(const Kendaraan armada[], int n, string nama_berkas) {
-    (void)armada;
-    (void)n;
-    (void)nama_berkas;
-    cout << "[belum dirinci] simpanArmada\n";
-    return false;
+    ofstream keluar(nama_berkas);
+    if (!keluar.is_open()) {
+        return false;
+    }
+    for (int i = 0; i < n; i++) {
+        keluar << armada[i].plat << '|' << armada[i].jenis << '|' << armada[i].tarif << '|'
+               << armada[i].hariSewa << '|' << armada[i].pendapatan << '\n';
+    }
+    return true;
 }
