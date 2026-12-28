@@ -22,6 +22,7 @@ int main()
     string huruf_mutu;
     bool lulus = false;
     string keterangan;
+
     cout << "=== SiNilai v0.3 ===\n";
     cout << "Nama      : ";
     getline(cin, nama);
@@ -71,10 +72,8 @@ int main()
 
     // TODO 2: deklarasikan bool lulus. Aturan SiNilai: lulus bila huruf mutu minimal C
     //         (dengan kata lain, nilai_akhir >= 60).
-    if (nilai_akhir >= 60)
-    {
-        lulus = true;
-    }
+    lulus = nilai_akhir >= 60;
+
     // TODO 3: deklarasikan string keterangan. Isi dengan switch pada huruf pertama huruf_mutu
     //         (huruf_mutu[0] bertipe char): 'A' Sangat baik, 'B' Baik, 'C' Cukup,
     //         'D' Kurang, 'E' Sangat kurang. Ingat break.
@@ -95,8 +94,12 @@ int main()
     case 'E':
         keterangan = "Sangat kurang";
         break;
+    default:
+        keterangan = "Tidak diketahui";
+        break;
     }
 
+    // TODO 4: tampilkan Huruf mutu, Keterangan, dan Status (Lulus / Belum lulus) sejajar.
     cout << "\n--- Kartu Nilai Mahasiswa ---\n";
     cout << "Nama        : " << nama << "\n";
     cout << "NPM         : " << npm << "\n";
@@ -104,7 +107,6 @@ int main()
     cout << "Huruf mutu  : " << huruf_mutu << "\n";
     cout << "Keterangan  : " << keterangan << "\n";
     cout << "Status      : " << (lulus ? "Lulus" : "Belum lulus") << "\n";
-    // TODO 4: tampilkan Huruf mutu, Keterangan, dan Status (Lulus / Belum lulus) sejajar.
 
     return 0;
 }
